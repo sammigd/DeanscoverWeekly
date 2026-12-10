@@ -30,7 +30,7 @@ The first run opens a browser so you can approve Spotify access.
 
 ## Customize
 
-Edit `config.toml`: add or remove sources, change the time window, the track limits, the model, or public/private.
+Edit `config.toml`: add or remove sources, change the time window, the track limits, or the model.
 
 ## Weekly schedule
 
