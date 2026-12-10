@@ -1,13 +1,13 @@
 # Deanscover Weekly
 
-Reads indie music publications, picks out new releases, and replaces the tracks of one public Spotify playlist, `Deanscover Weekly`, for friends to follow. Each week's songs are kept under a dated name (e.g. `Deanscover Weekly 2026-12-10`) in the history and reports; re-running on the same day overwrites that day's entry.
+Reads indie music publications, picks out new releases. Each run replaces the tracks of one public playlist, `Deanscover Weekly`, for friends to follow.
 
 ## How it works
 
-1. **feeds.py** reads each publication's RSS feed (sources live in `config.toml`).
-2. **extract.py** sends each publication's headlines to Claude in one request, which returns the artist and track or album for each new release.
-3. **spotify.py** finds each track on Spotify. It skips releases the publication panned and any song that was on an earlier week's report (artists can repeat). Songs per report are kept in `data/history.json`.
-4. The playlist description lists how many tracks came from each publication. `reports/<playlist name>.md` lists that week's songs with their articles, and `reports/archive.md` lists every song ever added (date, publication, artist, song).
+1. **step1_feeds.py** reads each publication's RSS feed (sources live in `config.toml`).
+2. **step2_extract.py** sends each publication's headlines to Claude Haiku in one request, which returns the artist and track or album for each new release.
+3. **step3_spotify.py** finds each track on Spotify. It skips releases the publication panned and any song that was on an earlier week's report (artists can repeat). Songs per report are kept in `data/history.json`.
+4. The playlist description lists how many tracks came from each publication. `reports/archive.md` lists every song ever added (date, publication, artist, song).
 
 ## Setup (once)
 
@@ -30,7 +30,7 @@ The first run opens a browser so you can approve Spotify access.
 
 ## Customize
 
-Edit `config.toml`: add or remove sources, change the time window, the track limits, or the model.
+Edit `config.toml`: add or remove sources, change the time window, the track limits, the model, or public/private.
 
 ## Weekly schedule
 
@@ -42,5 +42,3 @@ cp com.deanscover.weekly.plist ~/Library/LaunchAgents/ && launchctl bootstrap gu
 # uninstall
 launchctl bootout gui/$(id -u)/com.deanscover.weekly && rm ~/Library/LaunchAgents/com.deanscover.weekly.plist
 ```
-
-The project must live outside Desktop/Documents/Downloads: macOS blocks background jobs from reading those folders.

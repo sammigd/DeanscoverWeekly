@@ -3,7 +3,7 @@
 import anthropic
 from pydantic import BaseModel
 
-from .feeds import Article
+from .step1_feeds import Article
 
 SYSTEM_PROMPT = """You read headlines and blurbs from indie music publications and pick out new music for a discovery playlist.
 

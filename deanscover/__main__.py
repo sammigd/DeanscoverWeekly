@@ -14,9 +14,9 @@ from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
 
-from . import spotify
-from .extract import extract_picks
-from .feeds import fetch_articles
+from . import step3_spotify as spotify
+from .step2_extract import extract_picks
+from .step1_feeds import fetch_articles
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY_FILE = ROOT / "data" / "history.json"
