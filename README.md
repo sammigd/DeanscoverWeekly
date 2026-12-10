@@ -1,6 +1,6 @@
 # Deanscover Weekly
 
-Reads indie music publications, picks out new releases. Each run replaces the tracks of one public playlist, `Deanscover Weekly`, for friends to follow.
+Reads indie music publications, picks out new releases. Each run replaces the tracks of one public playlist, [Deanscover Weekly](https://open.spotify.com/playlist/3kp5XkL5x0ZS4uWYwW3m0l), for friends to follow.
 
 ## How it works
 
