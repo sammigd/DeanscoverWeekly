@@ -1,0 +1,75 @@
+[settings]
+days_back = 7               # only read articles published in the last N days
+max_tracks = 40             # playlist cap; if exceeded, sources take turns so each loses tracks evenly
+model = "claude-haiku-5-5"  # cheapest current model; switch to "claude-opus-5-5" if picks look sloppy
+skip_known_artists = false  # true: skip artists you follow or play most on Spotify
+
+[[sources]]
+name = "Pitchfork"
+feeds = [
+  "https://pitchfork.com/feed/feed-track-reviews/rss",
+  "https://pitchfork.com/feed/feed-album-reviews/rss",
+]
+
+[[sources]]
+name = "Paste Magazine"
+feeds = ["https://www.pastemagazine.com/music/feed"]
+
+[[sources]]
+name = "Under the Radar"
+# Their site currently answers automated requests with a Cloudflare block (403).
+# Kept here so it starts working if they lift it; until then the run skips it.
+feeds = ["https://www.undertheradarmag.com/rss"]
+
+[[sources]]
+name = "DIY Magazine"
+feeds = ["https://diymag.com/feed"]
+
+[[sources]]
+name = "The Quietus"
+feeds = ["https://thequietus.com/feed"]
+
+[[sources]]
+name = "The Indie Scene"
+# theindiescene.com redirects to The Indies (theindies.com).
+feeds = ["https://www.theindies.com/feeds/posts/default?alt=rss"]
+
+[[sources]]
+name = "JamSphere"
+feeds = ["https://www.jamsphere.com/feed"]
+
+[[sources]]
+name = "Indie/Alt"
+feeds = ["https://www.indiealt.com/feed"]
+
+[[sources]]
+name = "Clash"
+# As of 2026-12-10 Clash's feeds stop at Nov 16 (likely a stale cache on their side).
+feeds = ["https://www.clashmusic.com/feed/"]
+
+[[sources]]
+name = "Stereogum"
+feeds = ["https://www.stereogum.com/feed/"]
+
+[[sources]]
+name = "NME"
+feeds = [
+  "https://www.nme.com/news/music/feed",
+  "https://www.nme.com/reviews/album/feed",
+]
+
+[[sources]]
+name = "Nashville Scene"
+feeds = ["https://www.nashvillescene.com/search/?f=rss&t=article&c=music&l=50&s=start_time&sd=desc"]
+
+[[sources]]
+name = "NPR Music"
+feeds = ["https://feeds.npr.org/1039/rss.xml"]
+
+[[sources]]
+name = "Off The Record Press"
+# Squarespace site: one feed per section. /reviews is live shows and /monthlyrecap is best-of lists, so they're left out.
+feeds = [
+  "https://offtherecordpress.com/album-reviews?format=rss",
+  "https://offtherecordpress.com/interviews?format=rss",
+]

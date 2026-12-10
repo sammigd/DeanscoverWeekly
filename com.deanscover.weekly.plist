@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Runs Deanscover Weekly every Friday at 10:00 (or on wake, if the Mac was asleep). Installed by: see README. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.deanscover.weekly</string>
+  <key>WorkingDirectory</key><string>/Users/samanthadean/DeanscoverWeekly</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/samanthadean/DeanscoverWeekly/.venv/bin/python</string>
+    <string>-m</string><string>deanscover</string><string>--if-due</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+  <key>EnvironmentVariables</key><dict><key>PYTHONUNBUFFERED</key><string>1</string></dict>
+  <key>StandardOutPath</key><string>/Users/samanthadean/DeanscoverWeekly/logs/weekly.log</string>
+  <key>StandardErrorPath</key><string>/Users/samanthadean/DeanscoverWeekly/logs/weekly.log</string>
+</dict>
+</plist>

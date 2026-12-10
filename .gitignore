@@ -1,0 +1,5 @@
+.venv/
+.env
+.spotify_cache
+__pycache__/
+logs/
